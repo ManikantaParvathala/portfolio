@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parvathala Manikanta | Full Stack .NET Developer</title>
+  <meta name="description" content="Portfolio of Parvathala Manikanta — Full Stack .NET Developer based in Hyderabad / Secunderabad, specializing in C#, .NET Core, Entity Framework Core, ADO.NET, and scalable enterprise web applications." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dotnet: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#7c3aed',
+              600: '#6d28d9',
+              700: '#5b21b6',
+              800: '#4c1d95',
+              900: '#2e1065',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle background grid pattern for hero & visual polish */
+    .bg-grid-pattern {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(124, 58, 237, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
+    }
+
+    /* Scroll reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print / Resume Export Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      header, #theme-toggle, #mobile-menu-btn, .no-print, footer .social-actions {
+        display: none !important;
+      }
+      section {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+        page-break-inside: avoid;
+      }
+      .print-card {
+        border: 1px solid #d1d5db !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-dotnet-500 selection:text-white transition-colors duration-300">
+
+  <!-- Toast Notification Container (Replaces alert() cleanly) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Logo -->
+        <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-dotnet-600 to-indigo-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-dotnet-500/20 group-hover:scale-105 transition-transform">
+            PM
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-none">
+              Parvathala Manikanta
+            </span>
+            <span class="font-mono text-[11px] text-dotnet-600 dark:text-dotnet-400 mt-0.5">
+              .NET Full Stack
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#about" class="hover:text-dotnet-600 dark:hover:text-dotnet-400 transition-colors">About</a>
+          <a href="#skills" class="hover:text-dotnet-600 dark:hover:text-dotnet-400 transition-colors">Skills</a>
+          <a href="#experience" class="hover:text-dotnet-600 dark:hover:text-dotnet-400 transition-colors">Experience</a>
+          <a href="#education" class="hover:text-dotnet-600 dark:hover:text-dotnet-400 transition-colors">Education</a>
+          <a href="#contact" class="hover:text-dotnet-600 dark:hover:text-dotnet-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Print / Resume Button -->
+          <button
+            onclick="window.print()"
+            title="Print or Save Resume as PDF"
+            class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-file-arrow-down text-dotnet-600 dark:text-dotnet-400"></i>
+            <span>Resume / PDF</span>
+          </button>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button
+            id="theme-toggle"
+            aria-label="Toggle Dark or Light Mode"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
+          >
+            <i id="theme-icon-sun" class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+            <i id="theme-icon-moon" class="fa-solid fa-moon inline dark:hidden text-slate-700"></i>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            aria-label="Open Navigation Menu"
+            class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
+          >
+            <i id="mobile-menu-icon" class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Skills &amp; Tech Stack</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Experience</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+      <div class="pt-2">
+        <button
+          onclick="window.print()"
+          class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-dotnet-600 text-white hover:bg-dotnet-700 transition-colors"
+        >
+          <i class="fa-solid fa-print"></i>
+          <span>Download / Print Resume</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="relative overflow-hidden bg-grid-pattern pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/70 dark:border-slate-800/70">
+      <!-- Ambient Gradient Glow -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[20rem] rounded-full bg-dotnet-600/15 dark:bg-dotnet-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          
+          <!-- Left Column: Intro & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-dotnet-50 dark:bg-dotnet-950/70 border border-dotnet-200 dark:border-dotnet-800/80 text-dotnet-700 dark:text-dotnet-300 text-xs font-mono font-medium">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Software Engineer @ MWebWare • 4+ Years Exp</span>
+            </div>
+
+            <!-- Main Heading -->
+            <div class="space-y-3">
+              <p class="text-sm sm:text-base font-mono text-slate-500 dark:text-slate-400">
+                Hello, I&apos;m
+              </p>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                Parvathala <span class="text-transparent bg-clip-text bg-gradient-to-r from-dotnet-600 via-indigo-500 to-purple-500 dark:from-dotnet-400 dark:via-indigo-400 dark:to-purple-400">Manikanta</span>
+              </h1>
+              <h2 class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-200">
+                Full Stack .NET Developer
+              </h2>
+            </div>
+
+            <!-- Location & Summary -->
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+              Building scalable, high-performance enterprise applications, RESTful APIs, and resilient data-access layers with <span class="font-mono text-sm font-semibold text-dotnet-600 dark:text-dotnet-400">C#</span>, <span class="font-mono text-sm font-semibold text-dotnet-600 dark:text-dotnet-400">.NET Core</span>, <span class="font-mono text-sm font-semibold text-dotnet-600 dark:text-dotnet-400">Entity Framework Core</span>, and <span class="font-mono text-sm font-semibold text-dotnet-600 dark:text-dotnet-400">ADO.NET</span>.
+            </p>
+
+            <!-- Location Tag -->
+            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+              <span class="inline-flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-dotnet-600 dark:text-dotnet-400"></i>
+                Secunderabad / Hyderabad, Telangana, India
+              </span>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="pt-2 flex flex-wrap items-center gap-3.5 no-print">
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-dotnet-600 hover:bg-dotnet-700 text-white font-semibold text-sm shadow-lg shadow-dotnet-600/25 hover:shadow-dotnet-600/40 transition-all"
+              >
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Get in Touch</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/parvathala-manikanta-798b112a5"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-800 shadow-sm transition-all"
+              >
+                <i class="fa-brands fa-linkedin text-[#0A66C2] text-base"></i>
+                <span>View LinkedIn</span>
+              </a>
+
+              <button
+                onclick="window.print()"
+                class="sm:hidden inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold text-sm border border-slate-200 dark:border-slate-800"
+              >
+                <i class="fa-solid fa-print"></i>
+                <span>Print Resume</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Developer Profile / Architecture Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-900 dark:bg-slate-900/90 border border-slate-800 shadow-2xl overflow-hidden text-slate-200 print-card">
+              <!-- Terminal Window Bar -->
+              <div class="flex items-center justify-between px-4 py-3 bg-slate-950/90 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-500/90"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-400">DeveloperProfile.cs</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-dotnet-950 text-dotnet-300 border border-dotnet-800">.NET 8</span>
+              </div>
+
+              <!-- Code Snippet Content -->
+              <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                <p><span class="text-purple-400">public class</span> <span class="text-amber-300">FullStackDeveloper</span></p>
+                <p class="text-slate-400">{</p>
+                <div class="pl-4 space-y-1.5 my-1">
+                  <p><span class="text-sky-400">public string</span> Name =&gt; <span class="text-emerald-400">"Parvathala Manikanta"</span>;</p>
+                  <p><span class="text-sky-400">public string</span> Role =&gt; <span class="text-emerald-400">"Full Stack .NET Developer"</span>;</p>
+                  <p><span class="text-sky-400">public string</span> Location =&gt; <span class="text-emerald-400">"Secunderabad, India"</span>;</p>
+                  <p><span class="text-sky-400">public string</span> Company =&gt; <span class="text-emerald-400">"MWebWare (2022 - Present)"</span>;</p>
+                  <p><span class="text-sky-400">public string[]</span> CoreDataAccess =&gt; <span class="text-slate-300">[</span></p>
+                  <div class="pl-4 text-emerald-400">
+                    <p>"Entity Framework (EF) Core",</p>
+                    <p>"Entity Framework",</p>
+                    <p>"ADO.NET",</p>
+                    <p>"SQL Server &amp; REST APIs"</p>
+                  </div>
+                  <p class="text-slate-300">];</p>
+                </div>
+                <p class="text-slate-400">}</p>
+              </div>
+
+              <!-- Quick Stats Footer -->
+              <div class="grid grid-cols-3 border-t border-slate-800 bg-slate-950/60 divide-x divide-slate-800 text-center">
+                <div class="p-3.5">
+                  <div class="text-lg sm:text-xl font-bold text-white">4+ Yrs</div>
+                  <div class="text-[11px] font-mono text-slate-400">.NET Experience</div>
+                </div>
+                <div class="p-3.5">
+                  <div class="text-lg sm:text-xl font-bold text-dotnet-400">M.Sc.</div>
+                  <div class="text-[11px] font-mono text-slate-400">Computer Science</div>
+                </div>
+                <div class="p-3.5">
+                  <div class="text-lg sm:text-xl font-bold text-emerald-400">Full Stack</div>
+                  <div class="text-[11px] font-mono text-slate-400">Enterprise Web</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-dotnet-600 dark:text-dotnet-400 font-semibold">01. Professional Summary</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">About Me</h2>
+          </div>
+          <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800 hidden md:block md:mx-8 mb-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Main Narrative Card -->
+          <div class="lg:col-span-2 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-sm print-card space-y-4">
+            <p class="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed">
+              I am a dedicated <strong class="font-semibold text-slate-900 dark:text-white">Full Stack .NET Developer</strong> with over <strong class="font-semibold text-dotnet-600 dark:text-dotnet-400">4 years of professional experience</strong> designing, developing, and maintaining scalable enterprise software solutions.
+            </p>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Working as a Software Engineer at <strong class="font-semibold text-slate-900 dark:text-white">MWebWare</strong> since August 2022, I specialize in architecting clean, maintainable backend systems and RESTful APIs using <strong class="font-medium text-slate-800 dark:text-slate-200">C#</strong> and the <strong class="font-medium text-slate-800 dark:text-slate-200">.NET / .NET Core</strong> ecosystem. My core strength lies in high-efficiency relational database integration using <strong class="font-medium text-slate-800 dark:text-slate-200">Entity Framework (EF) Core</strong>, <strong class="font-medium text-slate-800 dark:text-slate-200">Entity Framework</strong>, and <strong class="font-medium text-slate-800 dark:text-slate-200">ADO.NET</strong>, paired with responsive, user-friendly web interfaces.
+            </p>
+          </div>
+
+          <!-- Key Pillars Card -->
+          <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-dotnet-600 to-indigo-700 text-white shadow-lg flex flex-col justify-between space-y-6">
+            <div>
+              <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Engineering Focus</span>
+              </h3>
+              <ul class="space-y-3 text-sm text-dotnet-100">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-300 mt-1"></i>
+                  <span>End-to-end Full Stack .NET web application development</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-300 mt-1"></i>
+                  <span>ORM &amp; low-level data access via EF Core &amp; ADO.NET</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-300 mt-1"></i>
+                  <span>RESTful API design, optimization &amp; system reliability</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-300 mt-1"></i>
+                  <span>Responsive, accessible front-end web interfaces</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-white/15 font-mono text-xs text-dotnet-200">
+              Based in Secunderabad / Hyderabad
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tech Stack Section -->
+    <section id="skills" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-slate-900/30 border-y border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-dotnet-600 dark:text-dotnet-400 font-semibold">02. Technical Arsenal</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Core Skills &amp; Tech Stack</h2>
+          </div>
+
+          <!-- Interactive Skill Filter Buttons -->
+          <div class="inline-flex p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start sm:self-auto no-print" role="tablist">
+            <button data-filter="all" class="skill-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-dotnet-600 text-white transition-all cursor-pointer">
+              All Skills
+            </button>
+            <button data-filter="backend" class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+              Backend &amp; Data
+            </button>
+            <button data-filter="frontend" class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+              Frontend &amp; Web
+            </button>
+          </div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Highlighted LinkedIn Top Skill: Entity Framework (EF) Core -->
+          <div data-category="backend" class="skill-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-dotnet-300 dark:border-dotnet-700/70 shadow-sm hover:shadow-md transition-all print-card">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-dotnet-100 dark:bg-dotnet-950 text-dotnet-600 dark:text-dotnet-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-dotnet-100 dark:bg-dotnet-950 text-dotnet-700 dark:text-dotnet-300 border border-dotnet-200 dark:border-dotnet-800">
+                Top Skill
+              </span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">Entity Framework (EF) Core</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+              Modern ORM data modeling, LINQ queries, migrations, and performance-tuned relational data access.
+            </p>
+          </div>
+
+          <!-- Highlighted LinkedIn Top Skill: ADO.NET -->
+          <div data-category="backend" class="skill-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-dotnet-300 dark:border-dotnet-700/70 shadow-sm hover:shadow-md transition-all print-card">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-dotnet-100 dark:bg-dotnet-950 text-dotnet-600 dark:text-dotnet-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-server"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-dotnet-100 dark:bg-dotnet-950 text-dotnet-700 dark:text-dotnet-300 border border-dotnet-200 dark:border-dotnet-800">
+                Top Skill
+              </span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">ADO.NET</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+              Direct, high-speed SQL command execution, DataReaders, DataSets, and stored procedure integration.
+            </p>
+          </div>
+
+          <!-- Highlighted LinkedIn Top Skill: Entity Framework -->
+          <div data-category="backend" class="skill-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-dotnet-300 dark:border-dotnet-700/70 shadow-sm hover:shadow-md transition-all print-card">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-dotnet-100 dark:bg-dotnet-950 text-dotnet-600 dark:text-dotnet-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-diagram-project"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-dotnet-100 dark:bg-dotnet-950 text-dotnet-700 dark:text-dotnet-300 border border-dotnet-200 dark:border-dotnet-800">
+                Top Skill
+              </span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">Entity Framework</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+              Enterprise .NET Framework data persistence, Code-First &amp; Database-First workflows, and transaction management.
+            </p>
+          </div>
+
+          <!-- C# & .NET / .NET Core -->
+          <div data-category="backend" class="skill-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all print-card">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-mono font-bold text-sm">
+                C#
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">Backend</span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">C# &amp; .NET / .NET Core</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+              Object-oriented architecture, async/await programming, dependency injection, and clean enterprise services.
+            </p>
+          </div>
+
+          <!-- SQL Server & RESTful APIs -->
+          <div data-category="backend" class="skill-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all print-card">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">Backend &amp; DB</span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">SQL Server &amp; RESTful APIs</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+              ASP.NET Web API endpoints, relational schema design, query indexing, and secure JSON data contracts.
+            </p>
+          </div>
+
+          <!-- Frontend & Responsive Web -->
+          <div data-category="frontend" class="skill-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all print-card">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">Frontend</span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">HTML5, CSS3 &amp; JavaScript</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+              Responsive Web Design, interactive client-side scripting, and seamless front-to-back API integration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-dotnet-600 dark:text-dotnet-400 font-semibold">03. Career Journey</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Work Experience</h2>
+          </div>
+          <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800 hidden md:block md:mx-8 mb-2"></div>
+        </div>
+
+        <!-- Experience Timeline Card -->
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-dotnet-500/40 dark:border-dotnet-500/50 space-y-8">
+          <div class="relative p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+            <!-- Timeline Dot -->
+            <span class="absolute -left-[33px] sm:-left-[41px] top-8 w-4 h-4 rounded-full bg-dotnet-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Software Engineer</h3>
+                <div class="flex items-center gap-2 text-base font-semibold text-dotnet-600 dark:text-dotnet-400 mt-0.5">
+                  <i class="fa-solid fa-building"></i>
+                  <span>MWebWare</span>
+                </div>
+              </div>
+
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs font-mono font-medium text-slate-700 dark:text-slate-300 self-start sm:self-center">
+                <i class="fa-regular fa-calendar text-dotnet-600 dark:text-dotnet-400"></i>
+                <span>August 2022 – Present (4+ Years)</span>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Contributing as a core Full Stack .NET Developer responsible for designing, building, and maintaining enterprise-grade web applications and backend data architectures.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-dotnet-600 dark:text-dotnet-400 mt-1"></i>
+                <span>Engineered full-stack web features and RESTful services using <strong>C#</strong> and the <strong>.NET / .NET Core</strong> framework to support business-critical workflows.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-dotnet-600 dark:text-dotnet-400 mt-1"></i>
+                <span>Architected and optimized relational database access layers utilizing <strong>Entity Framework (EF) Core</strong>, <strong>Entity Framework</strong>, and <strong>ADO.NET</strong> for high-throughput data operations.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-dotnet-600 dark:text-dotnet-400 mt-1"></i>
+                <span>Improved backend system reliability, query execution efficiency, and code maintainability across multi-tier enterprise software modules.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-dotnet-600 dark:text-dotnet-400 mt-1"></i>
+                <span>Developed clean, responsive front-end interfaces with <strong>HTML5</strong>, <strong>CSS3</strong>, and <strong>JavaScript</strong> seamlessly integrated with backend APIs.</span>
+              </li>
+            </ul>
+
+            <!-- Tech Tags -->
+            <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">C#</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">.NET Core</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">EF Core</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ADO.NET</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SQL Server</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">REST APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-slate-900/30 border-y border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-dotnet-600 dark:text-dotnet-400 font-semibold">04. Academic Background</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Education</h2>
+          </div>
+          <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800 hidden md:block md:mx-8 mb-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Master's Degree -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between print-card">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-dotnet-100 dark:bg-dotnet-950 text-dotnet-600 dark:text-dotnet-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  2020 – 2022
+                </span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Master of Science (MS)</h3>
+              <p class="text-sm font-medium text-dotnet-600 dark:text-dotnet-400 mt-0.5">Computer Science</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400 flex items-center gap-2">
+              <i class="fa-solid fa-university text-slate-400"></i>
+              <span>Jahnavi Group of Institutions</span>
+            </div>
+          </div>
+
+          <!-- Bachelor's Degree -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between print-card">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  2017 – 2020
+                </span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Bachelor of Science (BS)</h3>
+              <p class="text-sm font-medium text-dotnet-600 dark:text-dotnet-400 mt-0.5">Computer Science</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400 flex items-center gap-2">
+              <i class="fa-solid fa-university text-slate-400"></i>
+              <span>Government Degree College, Eturu Nagaram</span>
+            </div>
+          </div>
+
+          <!-- Secondary Education -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between print-card">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-school"></i>
+                </div>
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  Secondary
+                </span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Secondary Education</h3>
+              <p class="text-sm font-medium text-dotnet-600 dark:text-dotnet-400 mt-0.5">High School</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400 flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-slate-400"></i>
+              <span>Khadar High School, Eturnagaram</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden print-card">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Left Info Panel -->
+            <div class="lg:col-span-5 p-8 sm:p-10 bg-gradient-to-br from-slate-900 via-slate-900 to-dotnet-950 text-white flex flex-col justify-between">
+              <div class="space-y-4">
+                <span class="font-mono text-xs uppercase tracking-wider text-dotnet-300">05. Connect</span>
+                <h2 class="text-2xl sm:text-3xl font-bold">Let&apos;s Build Something Reliable</h2>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  Looking for an experienced Full Stack .NET Developer for enterprise web applications, API architecture, or database-driven software engineering? Feel free to reach out directly.
+                </p>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-white/10 space-y-3 text-sm text-slate-300">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-location-dot text-dotnet-400 w-4 text-center"></i>
+                  <span>Secunderabad / Hyderabad, Telangana, India</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-briefcase text-dotnet-400 w-4 text-center"></i>
+                  <span>Full Stack .NET Developer (C#, EF Core, ADO.NET)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Contact Cards -->
+            <div class="lg:col-span-7 p-8 sm:p-10 space-y-4">
+              <!-- Email Card with Copy-to-Clipboard -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-dotnet-100 dark:bg-dotnet-950 text-dotnet-600 dark:text-dotnet-400 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-mono text-slate-500 dark:text-slate-400">Email Address</div>
+                    <a href="mailto:parvathalamanikanta@gmail.com" class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white hover:text-dotnet-600 dark:hover:text-dotnet-400 truncate block">
+                      parvathalamanikanta@gmail.com
+                    </a>
+                  </div>
+                </div>
+                <button
+                  onclick="copyText('parvathalamanikanta@gmail.com', 'Email address')"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shrink-0 cursor-pointer no-print"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copy Email</span>
+                </button>
+              </div>
+
+              <!-- Phone Card with Copy-to-Clipboard -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono text-slate-500 dark:text-slate-400">Phone / Mobile</div>
+                    <a href="tel:+918142929703" class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white hover:text-dotnet-600 dark:hover:text-dotnet-400">
+                      +91 8142929703
+                    </a>
+                  </div>
+                </div>
+                <button
+                  onclick="copyText('+91 8142929703', 'Phone number')"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shrink-0 cursor-pointer no-print"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copy Number</span>
+                </button>
+              </div>
+
+              <!-- LinkedIn Profile Card -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-950/80 text-[#0A66C2] flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-brands fa-linkedin"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-mono text-slate-500 dark:text-slate-400">LinkedIn Profile</div>
+                    <a
+                      href="https://www.linkedin.com/in/parvathala-manikanta-798b112a5"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white hover:text-dotnet-600 dark:hover:text-dotnet-400 truncate block"
+                    >
+                      linkedin.com/in/parvathala-manikanta-798b112a5
+                    </a>
+                  </div>
+                </div>
+                <a
+                  href="https://www.linkedin.com/in/parvathala-manikanta-798b112a5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-dotnet-600 hover:bg-dotnet-700 text-xs font-semibold text-white transition-colors shrink-0 no-print"
+                >
+                  <span>Connect</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-slate-800 dark:text-slate-200">Parvathala Manikanta</span>
+        <span>•</span>
+        <span>Full Stack .NET Developer</span>
+      </div>
+      <div class="flex items-center gap-5 social-actions">
+        <a href="mailto:parvathalamanikanta@gmail.com" aria-label="Email" class="hover:text-dotnet-600 dark:hover:text-dotnet-400 transition-colors">
+          <i class="fa-solid fa-envelope text-base"></i>
+        </a>
+        <a href="tel:+918142929703" aria-label="Phone" class="hover:text-dotnet-600 dark:hover:text-dotnet-400 transition-colors">
+          <i class="fa-solid fa-phone text-base"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/parvathala-manikanta-798b112a5" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-dotnet-600 dark:hover:text-dotnet-400 transition-colors">
+          <i class="fa-brands fa-linkedin text-base"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Vanilla JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dark / Light Theme Toggle with LocalStorage persistence
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+
+      const savedTheme = localStorage.getItem('pm-portfolio-theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark'); // Default to sharp dark slate & .NET purple theme
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        const isDark = htmlEl.classList.contains('dark');
+        localStorage.setItem('pm-portfolio-theme', isDark ? 'dark' : 'light');
+      });
+
+      // 2. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
+      });
+
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuIcon.className = 'fa-solid fa-bars';
+        });
+      });
+
+      // 3. Interactive Skill Category Filter
+      const filterBtns = document.querySelectorAll('.skill-filter-btn');
+      const skillCards = document.querySelectorAll('.skill-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          // Update active button styling
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-dotnet-600', 'text-white');
+            b.classList.add('text-slate-600', 'dark:text-slate-300');
+          });
+          btn.classList.add('bg-dotnet-600', 'text-white');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+          // Filter skill cards smoothly
+          skillCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (selectedFilter === 'all' || category === selectedFilter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. Subtle Scroll Reveal Animation via IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add('active'));
+      }
+    });
+
+    // 5. Copy to Clipboard Utility (Uses document.execCommand fallback for iframe compatibility)
+    function copyText(text, label) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${label} copied: ${text}`);
+      } catch (err) {
+        showToast(`Could not copy automatically. Please copy manually: ${text}`);
+      }
+    }
+
+    // 6. Custom Non-Blocking Toast Notification
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700 transition-all duration-300 transform translate-y-2 opacity-0';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+
+      // Animate in
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      // Remove after 3 seconds
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
